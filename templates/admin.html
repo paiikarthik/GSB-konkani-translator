@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GSB Translator - Admin</title>
+
+    <link rel="stylesheet" href="/static/admin.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>GSB Konkani Translator</h1>
+        <p>Admin Feedback Dashboard</p>
+        <a href="/">Back to Translator</a>
+    </header>
+
+    <main>
+
+        <div class="stats">
+
+            <div class="card">
+                <h2>{{ total }}</h2>
+                <p>Total Feedback</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ correct }}</h2>
+                <p>Marked Correct</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ incorrect }}</h2>
+                <p>Marked Incorrect</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ verified }}</h2>
+                <p>Verified</p>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>English</th>
+                        <th>AI Translation</th>
+                        <th>Feedback</th>
+                        <th>Roman Correction</th>
+                        <th>Devanagari Correction</th>
+                        <th>Error Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for row in records %}
+
+                    <tr>
+
+                        <td>{{ row.id }}</td>
+
+                        <td>{{ row.english }}</td>
+
+                        <td>{{ row.predicted_konkani }}</td>
+
+                        <td>
+                            {% if row.is_correct == 1 %}
+                                Correct
+                            {% else %}
+                                Incorrect
+                            {% endif %}
+                        </td>
+
+                        <td>{{ row.corrected_roman }}</td>
+
+                        <td>{{ row.corrected_devanagari }}</td>
+
+                        <td>{{ row.error_type }}</td>
+
+                        <td>
+                            {% if row.verified == 1 %}
+                                Verified
+                            {% else %}
+                                Pending
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

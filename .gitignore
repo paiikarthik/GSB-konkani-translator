@@ -1,0 +1,36 @@
+# Ignore everything by default
+*
+
+# Allow Git configuration
+!.gitignore
+
+# Allow application source files
+!app.py
+!database.py
+!export_feedback.py
+!indic_processor.py
+!translator.py
+
+# Allow frontend files
+!static/
+!static/**
+!templates/
+!templates/**
+
+# Allow documentation and dependencies
+!README.md
+!requirements.txt
+
+# Always exclude sensitive files
+.env
+.env.*
+*.db
+*.csv
+*.xlsx
+*.zip
+*.ipynb
+*.json
+*.pem
+*.key
+*.bat
+__pycache__/

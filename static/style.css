@@ -1,0 +1,278 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+header {
+    background: #ffffff;
+    text-align: center;
+    padding: 30px 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    font-size: 30px;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Main container */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+    flex: 1;
+}
+
+/* Translator layout */
+
+.translator {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.language-box {
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.language-box h2 {
+    font-size: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* Text areas */
+
+textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 15px 5px;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1.7;
+    color: #1e293b;
+    border: none;
+    outline: none;
+    resize: vertical;
+    background: transparent;
+}
+
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+#konkani {
+    font-family: "Nirmala UI", "Mangal", sans-serif;
+}
+
+/* Character count and tools */
+
+.tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+}
+
+.tools span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.tools button {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.tools button:hover {
+    background: #dbeafe;
+}
+
+#translateBtn {
+    display: block;
+    margin: 25px auto 10px;
+    background: #2563eb;
+    color: white;
+    width: 220px;
+    padding: 15px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+#translateBtn:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* Translation status */
+
+#status {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+    margin: 15px 0;
+}
+
+/* Feedback section */
+
+#feedback {
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+#feedback h3 {
+    margin-bottom: 15px;
+}
+
+#correctBtn {
+    background: #dcfce7;
+    color: #166534;
+    margin: 5px;
+}
+
+#incorrectBtn {
+    background: #fee2e2;
+    color: #991b1b;
+    margin: 5px;
+}
+
+/* Correction form */
+
+#correctionForm {
+    margin-top: 25px;
+    text-align: left;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+}
+
+#correctionForm label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+#correctionForm textarea {
+    min-height: 100px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+#correctionForm select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+#submitCorrection {
+    background: #2563eb;
+    color: white;
+    margin-top: 20px;
+}
+
+/* Footer */
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .translator {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .language-box {
+        padding: 15px;
+    }
+
+    textarea {
+        min-height: 160px;
+        font-size: 18px;
+    }
+
+    #translateBtn {
+        width: 100%;
+    }
+
+    #feedback {
+        padding: 15px;
+    }
+
+    #submitCorrection {
+        width: 100%;
+    }
+}

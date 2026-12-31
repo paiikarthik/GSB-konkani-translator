@@ -43,6 +43,16 @@
                 <p>Verified</p>
             </div>
 
+            <div class="card pending-card">
+            <h2>{{ pending }}</h2>
+            <p>Pending</p>
+            </div>
+
+            <div class="card rejected-card">
+                <h2>{{ rejected }}</h2>
+                <p>Rejected</p>
+            </div>
+
         </div>
 
         <div class="table-container">
@@ -59,6 +69,7 @@
                         <th>Devanagari Correction</th>
                         <th>Error Type</th>
                         <th>Status</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
 
@@ -90,12 +101,54 @@
 
                         <td>
                             {% if row.verified == 1 %}
-                                Verified
+                                <span class="verified">Verified</span>
+
+                            {% elif row.verified == -1 %}
+                                <span class="rejected">Rejected</span>
+
                             {% else %}
-                                Pending
+                                <span class="pending">Pending</span>
                             {% endif %}
                         </td>
 
+                        <td>
+                            <div class="action-buttons">
+                                <a href="{{ url_for('admin_edit', feedback_id=row.id) }}"
+                                class="edit-btn">
+                                    Edit
+                                </a>
+
+                                {% if row.verified != 1 %}
+                                    <form action="{{ url_for('admin_verify', feedback_id=row.id) }}"
+                                        method="POST">
+
+                                        <button type="submit" class="verify-btn">
+                                            Verify
+                                        </button>
+
+                                    </form>
+                                {% endif %}
+
+                                {% if row.verified != -1 %}
+                                    <form action="{{ url_for('admin_reject', feedback_id=row.id) }}"
+                                        method="POST">
+
+                                        <button type="submit" class="reject-btn"
+                                                onclick="return confirm('Reject this feedback?')">
+                                            Reject
+                                        </button>
+
+                                    </form>
+                                {% endif %}
+                                
+                                <form action="{{ url_for('admin_delete', feedback_id=row.id) }}" method="POST" onsubmit="return confirm('Permanently delete this feedback?')">
+                                        <button type="submit" class="delete-btn">
+                                            Delete
+                                        </button>
+
+                                </form>
+                            </div>
+                        </td>
                     </tr>
 
                     {% endfor %}

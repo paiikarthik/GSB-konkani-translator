@@ -8,17 +8,18 @@
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-    <title>GSB Konkani AI Translator</title>
+    <title>GSB Konkani Translator</title>
    <link rel="stylesheet" href="/static/style.css">
  
 </head>
 
 <body>
-
     <header>
-        <h1>GSB Konkani AI Translator</h1>
-        <p>Preserving our language through AI</p>
+        <h1>GSB Konkani Translator</h1>
+        <p>Preserving our Konkani language</p>
+        <span class='header-help'><a href="help.html">Help Us</a></span>
     </header>
+
 
     <main class="container">
 
@@ -55,8 +56,9 @@
                     <span>Devanagari</span>
 
                     <button id="copyBtn">Copy</button>
-
+                    <p id="translation-source" class="translation-source"></p>
                 </div>
+
 
             </div>
 
@@ -72,16 +74,16 @@
 
             <h3>Is this translation correct?</h3>
 
-            <button id="correctBtn">👍 Correct</button>
+            <button id="correctBtn">Correct </button>
 
-            <button id="incorrectBtn">👎 Incorrect</button>
+            <button id="incorrectBtn">Incorrect</button>
 
             <div id="correctionForm" hidden>
 
                 <h3>Suggest a correction</h3>
 
                 <label for="romanCorrection">
-                    Correct GSB Konkani (Roman)
+                    Correct GSB Konkani
                 </label>
 
                 <textarea id="romanCorrection"

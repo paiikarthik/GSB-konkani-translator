@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Feedback</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body>
+
+    <div class="edit-container">
+
+        <h1>Edit Feedback</h1>
+
+        <p>Feedback ID: {{ record.id }}</p>
+
+        <form method="POST"
+              action="{{ url_for('admin_edit', feedback_id=record.id) }}">
+
+            <label>English Sentence</label>
+
+            <textarea readonly>{{ record.english }}</textarea>
+
+            <label>Original AI Translation</label>
+
+            <textarea readonly>{{ record.predicted_konkani }}</textarea>
+
+            <label>Is the original AI translation correct?</label>
+
+            <select name="is_correct" required>
+
+                <option value="1"
+                    {% if record.is_correct == 1 %}selected{% endif %}>
+                    Correct
+                </option>
+
+                <option value="0"
+                    {% if record.is_correct == 0 %}selected{% endif %}>
+                    Incorrect
+                </option>
+
+            </select>
+
+            <label>Corrected Roman Konkani</label>
+
+            <textarea name="corrected_roman"
+                      rows="3">{{ record.corrected_roman or '' }}</textarea>
+
+            <label>Corrected Devanagari Konkani</label>
+
+            <textarea name="corrected_devanagari"
+                      rows="3">{{ record.corrected_devanagari or '' }}</textarea>
+
+            <label>Error Type</label>
+
+            <input type="text"
+                   name="error_type"
+                   value="{{ record.error_type or '' }}">
+
+            <p class="edit-note">
+                Saving changes will reset the status to Pending.
+            </p>
+
+            <div class="edit-actions">
+
+                <button type="submit" class="verify-btn">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('admin_dashboard') }}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
